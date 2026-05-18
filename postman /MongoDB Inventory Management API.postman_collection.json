@@ -1,0 +1,497 @@
+{
+	"info": {
+		"_postman_id": "e931e7c3-6ec7-4e70-a0ac-ff2b2edf13bb",
+		"name": "MongoDB Inventory Management API",
+		"description": "This collection contains CRUD, filtering, aggregation, and bulk insert routes for MongoDB product inventory system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44199321"
+	},
+	"item": [
+		{
+			"name": "http://localhost:5000/api/products/average-price-per-category",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/average-price-per-category",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"average-price-per-category"
+					]
+				},
+				"description": "show's average-price-per-category"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/most-expensive",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/most-expensive",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"most-expensive"
+					]
+				},
+				"description": "showing the most expensive products"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/paginate?page=4&limit=5",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/paginate?page=4&limit=5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"paginate"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "4"
+						},
+						{
+							"key": "limit",
+							"value": "5"
+						}
+					]
+				},
+				"description": "show's product's in pages"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/paginate?sort=price&order=asc",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/paginate?sort=price&order=asc",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"paginate"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "price"
+						},
+						{
+							"key": "order",
+							"value": "asc"
+						}
+					]
+				},
+				"description": "sorting by price and order in ascending order"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/paginate?sort=name&order=asc",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/paginate?sort=name&order=asc",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"paginate"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "name"
+						},
+						{
+							"key": "order",
+							"value": "asc"
+						}
+					]
+				},
+				"description": "for sorting by name and order"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/bulk-insert",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n  {\n    \"name\": \"Laptop Stand\",\n    \"category\": \"Accessories\",\n    \"price\": 34.99,\n    \"quantity\": 12,\n    \"tags\": [\"laptop\", \"stand\", \"ergonomic\"]\n  },\n  {\n    \"name\": \"Mechanical Pencil\",\n    \"category\": \"Stationery\",\n    \"price\": 3.49,\n    \"quantity\": 100,\n    \"tags\": [\"writing\", \"pencil\", \"school\"]\n  }\n]\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/products/bulk-insert",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"bulk-insert"
+					]
+				},
+				"description": "for bulk insertion"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"name\": \"Wireless Mouse\",\n        \"category\": \"Electronics\",\n        \"price\": 29.99,\n        \"quantity\": 10,\n        \"tags\": [\n            \"wireless\",\n            \"accessory\",\n            \"tech\"\n        ]\n    },\n    {\n        \"name\": \"Gaming Keyboard\",\n        \"category\": \"Electronics\",\n        \"price\": 59.99,\n        \"quantity\": 5,\n        \"tags\": [\n            \"keyboard\",\n            \"gaming\",\n            \"rgb\"\n        ]\n    },\n    {\n        \"name\": \"Office Chair\",\n        \"category\": \"Furniture\",\n        \"price\": 149.99,\n        \"quantity\": 8,\n        \"tags\": [\n            \"chair\",\n            \"office\",\n            \"comfort\"\n        ]\n    },\n    {\n        \"name\": \"Desk Lamp\",\n        \"category\": \"Furniture\",\n        \"price\": 35.00,\n        \"quantity\": 15,\n        \"tags\": [\n            \"lamp\",\n            \"lighting\",\n            \"desk\"\n        ]\n    },\n    {\n        \"name\": \"Smartphone Stand\",\n        \"category\": \"Accessories\",\n        \"price\": 12.49,\n        \"quantity\": 25,\n        \"tags\": [\n            \"phone\",\n            \"stand\",\n            \"tech\"\n        ]\n    },\n    {\n        \"name\": \"Noise Cancelling Headphones\",\n        \"category\": \"Electronics\",\n        \"price\": 199.99,\n        \"quantity\": 3,\n        \"tags\": [\n            \"headphones\",\n            \"noise cancelling\",\n            \"audio\"\n        ]\n    },\n    {\n        \"name\": \"Portable SSD\",\n        \"category\": \"Storage\",\n        \"price\": 89.99,\n        \"quantity\": 7,\n        \"tags\": [\n            \"storage\",\n            \"ssd\",\n            \"portable\"\n        ]\n    },\n    {\n        \"name\": \"USB-C Hub\",\n        \"category\": \"Accessories\",\n        \"price\": 44.95,\n        \"quantity\": 20,\n        \"tags\": [\n            \"usb\",\n            \"hub\",\n            \"connectivity\"\n        ]\n    },\n    {\n        \"name\": \"Bluetooth Speaker\",\n        \"category\": \"Audio\",\n        \"price\": 74.50,\n        \"quantity\": 12,\n        \"tags\": [\n            \"speaker\",\n            \"bluetooth\",\n            \"music\"\n        ]\n    },\n    {\n        \"name\": \"Ergonomic Monitor Stand\",\n        \"category\": \"Furniture\",\n        \"price\": 65.00,\n        \"quantity\": 6,\n        \"tags\": [\n            \"monitor\",\n            \"ergonomic\",\n            \"stand\"\n        ]\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products"
+					]
+				},
+				"description": "to create products"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Wireless Mouse\",\n    \"category\": \"Electronics\",\n    \"price\": 29.99,\n    \"quantity\": 10,\n    \"tags\": [\n        \"wireless\",\n        \"accessory\",\n        \"tech\"\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products"
+					]
+				},
+				"description": "creating products"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products"
+					]
+				},
+				"description": "show's al products"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/6801605f97353771c8c327b6",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/6801605f97353771c8c327b6",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"6801605f97353771c8c327b6"
+					]
+				},
+				"description": "deleting products using product id"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/6801719c844e6336c8e6d359",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/6801719c844e6336c8e6d359",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"6801719c844e6336c8e6d359"
+					]
+				},
+				"description": "Update product info"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/search?minPrice=10&maxPrice=20",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/search?minPrice=10&maxPrice=20",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"search"
+					],
+					"query": [
+						{
+							"key": "minPrice",
+							"value": "10"
+						},
+						{
+							"key": "maxPrice",
+							"value": "20"
+						}
+					]
+				},
+				"description": "searching by maximuim and minimuim price"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/search?tag=speaker",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/search?tag=speaker",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"search"
+					],
+					"query": [
+						{
+							"key": "tag",
+							"value": "speaker"
+						}
+					]
+				},
+				"description": "searching by tag"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/search?category=Electronics&maxPrice=40",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/search?category=Electronics&maxPrice=40",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"search"
+					],
+					"query": [
+						{
+							"key": "category",
+							"value": "Electronics"
+						},
+						{
+							"key": "maxPrice",
+							"value": "40"
+						}
+					]
+				},
+				"description": "help's search by category and maxprice"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/search?name=wire",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/search?name=wire",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"search"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "wire"
+						}
+					]
+				},
+				"description": "help's search by name"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:5000/api/products/total-stock",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/products/total-stock",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"total-stock"
+					]
+				},
+				"description": "show's total stock"
+			},
+			"response": []
+		}
+	]
+}
